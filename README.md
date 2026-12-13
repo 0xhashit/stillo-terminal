@@ -1,3 +1,5 @@
+<img src="docs/readme/icon.svg" width="96" height="96" alt="">
+
 # Stillo Terminal
 
 A VTE terminal with tabs, splits and saved layouts, an overview of every tab and pane, a command palette (Ctrl+Shift+P), themes and session restore. It needs only GTK 3 and VTE, so it runs without the Stillo desktop; with the desktop its options are in Settings > Terminal.

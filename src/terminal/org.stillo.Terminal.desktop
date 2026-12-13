@@ -2,7 +2,7 @@
 Type=Application
 Name=Stillo Terminal
 Comment=Open a command line
-Icon=utilities-terminal
+Icon=org.stillo.Terminal
 Exec=stillo-terminal
 Terminal=false
 Categories=System;TerminalEmulator;

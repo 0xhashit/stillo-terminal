@@ -8,6 +8,7 @@ executable('stillo-terminal',
   c_args: ['-DSTILLO_TERMINAL_ICONS="' + (get_option('prefix') / terminal_icons) + '"'],
   install: true)
 install_data('org.stillo.Terminal.desktop', install_dir: get_option('datadir') / 'applications')
+install_data('org.stillo.Terminal.svg', install_dir: get_option('datadir') / 'icons/hicolor/scalable/apps')
 install_data('org.stillo.terminal.gschema.xml', install_dir: get_option('datadir') / 'glib-2.0' / 'schemas')
 install_data('stillo-terminal-branch-symbolic.svg',
              install_dir: terminal_icons / 'hicolor' / 'scalable' / 'actions')

@@ -102,7 +102,7 @@ static void wayland_log(const char *format, va_list args) {
 static void startup(GApplication *app, gpointer unused) {
     (void)unused;
     g_set_application_name("Terminal");
-    gtk_window_set_default_icon_name("utilities-terminal");
+    gtk_window_set_default_icon_name("org.stillo.Terminal");
     style_install();
 #ifdef GDK_WINDOWING_WAYLAND
     if (GDK_IS_WAYLAND_DISPLAY(gdk_display_get_default())) wl_log_set_handler_client(wayland_log);

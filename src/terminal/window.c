@@ -52,7 +52,7 @@ void win_notify(Win *w, const char *id, const char *title, const char *body) {
     (void)w;
     GNotification *n = g_notification_new(title);
     g_notification_set_body(n, body);
-    g_autoptr(GIcon) icon = g_themed_icon_new("utilities-terminal");
+    g_autoptr(GIcon) icon = g_themed_icon_new("org.stillo.Terminal");
     g_notification_set_icon(n, icon);
     g_notification_set_default_action(n, "app.present");
     g_application_send_notification(G_APPLICATION(term_app), id, n);
@@ -1095,7 +1095,7 @@ Win *win_new(gboolean saves_session) {
     w->window = GTK_APPLICATION_WINDOW(gtk_application_window_new(term_app));
     GtkWindow *window = GTK_WINDOW(w->window);
     gtk_window_set_title(window, "Terminal");
-    gtk_window_set_icon_name(window, "utilities-terminal");
+    gtk_window_set_icon_name(window, "org.stillo.Terminal");
     gtk_window_set_default_size(window, 860, 540);
     gtk_style_context_add_class(gtk_widget_get_style_context(GTK_WIDGET(window)), "stillo-terminal");
     GdkScreen *screen = gtk_widget_get_screen(GTK_WIDGET(window));
