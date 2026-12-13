@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Stillo Terminal: tabs, splits, layouts, an overview of tabs and panes, a command palette and session restore'
 arch=('x86_64')
 url='https://stillo.org'
-license=('custom:unknown')
+license=('Apache-2.0')
 depends=(gtk3 'vte3>=0.78' glib2 wayland)
 makedepends=(meson ninja pkgconf gtk3 vte3 wayland)
 optdepends=(
@@ -33,4 +33,5 @@ build() {
 
 package() {
   meson install -C "$srcdir/build" --destdir "$pkgdir" --no-rebuild
+  install -Dm644 "$_tree/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
 }
