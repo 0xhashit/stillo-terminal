@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stillo Terminal. Edited in Stillo Settings > Terminal; the terminal applies changes at once. -->
+<schemalist>
+  <schema id="org.stillo.terminal" path="/org/stillo/terminal/">
+    <key name="theme" type="s">
+      <default>'stillo'</default>
+      <summary>Colour theme of the terminal text</summary>
+      <description>"stillo" follows the desktop's Light or Dark style. Others: catppuccin-mocha, dracula, github-dark, gruvbox-dark, nord, one-dark, rose-pine, solarized-dark, solarized-light, tokyo-night, traash-dark.</description>
+    </key>
+    <key name="font" type="s">
+      <default>''</default>
+      <summary>Font, such as "JetBrains Mono 12"; empty uses the desktop's monospace font</summary>
+    </key>
+    <key name="opacity" type="d">
+      <range min="0.5" max="1.0"/>
+      <default>1.0</default>
+      <summary>Opacity of the terminal background (1 is opaque)</summary>
+    </key>
+    <key name="cursor-shape" type="s">
+      <choices><choice value="block"/><choice value="ibeam"/><choice value="underline"/></choices>
+      <default>'block'</default>
+      <summary>Cursor shape</summary>
+    </key>
+    <key name="cursor-blink" type="b">
+      <default>true</default>
+      <summary>Blinking cursor</summary>
+    </key>
+    <key name="bold-is-bright" type="b">
+      <default>false</default>
+      <summary>Show bold text in bright colours</summary>
+    </key>
+    <key name="scrollback" type="i">
+      <range min="0" max="1000000"/>
+      <default>10000</default>
+      <summary>Lines kept in the scrollback</summary>
+    </key>
+    <key name="status-bar" type="b">
+      <default>true</default>
+      <summary>Show the status bar at the bottom</summary>
+    </key>
+    <key name="status-hidden" type="as">
+      <default>['size']</default>
+      <summary>Items hidden from the status bar</summary>
+      <description>Any of: command (the shell or running program), folder, git, ssh, tabs, panes, size, battery, host, clock, hint. Items not listed are shown when they apply.</description>
+    </key>
+    <key name="status-items" type="as">
+      <default>['folder', 'git', 'ssh', 'command', 'panes', 'battery', 'hint']</default>
+      <summary>Unused</summary>
+      <description>Replaced by status-hidden, so that new items show up without changing this list.</description>
+    </key>
+    <key name="tabs-always" type="b">
+      <default>false</default>
+      <summary>Show the tab look with one tab too</summary>
+      <description>When off, a window with one tab shows its title in the title bar instead.</description>
+    </key>
+    <key name="dim-inactive-panes" type="b">
+      <default>true</default>
+      <summary>Dim panes that do not have the keyboard</summary>
+    </key>
+    <key name="restore-session" type="b">
+      <default>true</default>
+      <summary>Reopen the last windows, tabs, panes and folders at start</summary>
+    </key>
+    <key name="default-layout" type="s">
+      <default>''</default>
+      <summary>Layout opened at start when no session is restored; empty is one pane</summary>
+    </key>
+    <key name="confirm-close" type="b">
+      <default>true</default>
+      <summary>Ask before closing a tab or window where a program is running</summary>
+    </key>
+    <key name="audible-bell" type="b">
+      <default>false</default>
+      <summary>Play the bell sound</summary>
+    </key>
+    <key name="bell-notification" type="b">
+      <default>true</default>
+      <summary>Notify when a tab you are not looking at rings the bell</summary>
+    </key>
+    <key name="notify-long-commands" type="b">
+      <default>true</default>
+      <summary>Notify when a command that ran 10 seconds or longer finishes while you look elsewhere</summary>
+    </key>
+    <key name="copy-on-select" type="b">
+      <default>false</default>
+      <summary>Copy selected text to the clipboard at once</summary>
+    </key>
+    <key name="trim-copy" type="b">
+      <default>true</default>
+      <summary>Remove trailing spaces from copied lines</summary>
+    </key>
+    <key name="leader-key" type="s">
+      <default>'&lt;Control&gt;b'</default>
+      <summary>Leader key for tmux-style shortcuts; empty turns them off</summary>
+      <description>Press it, then a key: % splits right, " splits down, h j k l move between panes, c opens a tab, n and p switch tabs. Pressing it twice sends it to the program.</description>
+    </key>
+    <key name="shortcuts" type="a{ss}">
+      <default>{}</default>
+      <summary>Changed shortcuts, by command</summary>
+      <description>Command id to accelerator, such as {'new-tab': '&lt;Control&gt;t'}; an empty accelerator turns the shortcut off.</description>
+    </key>
+  </schema>
+</schemalist>

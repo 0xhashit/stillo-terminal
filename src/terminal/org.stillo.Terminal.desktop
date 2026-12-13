@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Stillo Terminal
+Comment=Open a command line
+Icon=utilities-terminal
+Exec=stillo-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupWMClass=Stillo-terminal
+X-TerminalArgExec=-e
+X-TerminalArgDir=--working-directory
