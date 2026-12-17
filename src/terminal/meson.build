@@ -3,7 +3,7 @@ terminal_icons = get_option('datadir') / 'stillo-terminal' / 'icons'
 executable('stillo-terminal',
   ['terminal.c', 'window.c', 'pane.c', 'layout.c', 'overlays.c', 'actions.c', 'themes.c', 'style.c',
    'clipboard-provider.c'],
-  dependencies: [dependency('gtk+-3.0'), dependency('vte-2.91', version: '>=0.78'), dependency('gio-unix-2.0'),
+  dependencies: [dependency('gtk+-3.0'), dependency('vte-2.91', version: '>=0.76'), dependency('gio-unix-2.0'),
                  dependency('wayland-client')],
   c_args: ['-DSTILLO_TERMINAL_ICONS="' + (get_option('prefix') / terminal_icons) + '"'],
   install: true)

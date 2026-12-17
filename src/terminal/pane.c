@@ -213,7 +213,11 @@ char *pane_title(Pane *p) {
         }
         return g_strdup(p->job);
     }
+#if VTE_CHECK_VERSION(0, 78, 0)
     const char *title = vte_terminal_get_termprop_string(p->term, VTE_TERMPROP_XTERM_TITLE, NULL);
+#else
+    const char *title = vte_terminal_get_window_title(p->term);
+#endif
     /* Shells often set "user@host:path" or the path itself; the folder name reads better in a tab. */
     if (title && *title && !strchr(title, '@') && !strchr(title, '/') && !g_str_has_prefix(title, "~"))
         return g_strdup(title);
@@ -340,8 +344,13 @@ static void bell(VteTerminal *term, Pane *p) {
     }
 }
 
+#if VTE_CHECK_VERSION(0, 78, 0)
 static void title_changed(VteTerminal *term, const char *prop, Pane *p) {
     (void)term; (void)prop;
+#else
+static void title_changed(VteTerminal *term, Pane *p) {
+    (void)term;
+#endif
     win_refresh(p->tab->win);
 }
 
@@ -621,7 +630,11 @@ Pane *pane_new(Tab *t, const char *cwd, char **command) {
     g_signal_connect(p->term, "button-press-event", G_CALLBACK(clicked), p);
     g_signal_connect(p->term, "popup-menu", G_CALLBACK(menu_key), p);
     g_signal_connect(p->term, "bell", G_CALLBACK(bell), p);
+#if VTE_CHECK_VERSION(0, 78, 0)
     g_signal_connect(p->term, "termprop-changed::" VTE_TERMPROP_XTERM_TITLE, G_CALLBACK(title_changed), p);
+#else
+    g_signal_connect(p->term, "window-title-changed", G_CALLBACK(title_changed), p);
+#endif
     g_signal_connect(p->term, "selection-changed", G_CALLBACK(selection_changed), p);
     g_signal_connect(p->term, "size-allocate", G_CALLBACK(resized), p);
     g_signal_connect(p->term, "child-exited", G_CALLBACK(finished), p);
