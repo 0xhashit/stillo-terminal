@@ -8,9 +8,13 @@ A VTE terminal with tabs, splits and saved layouts, an overview of every tab and
 
 ## Install
 
-On Arch Linux or Manjaro, add Stillo's signed pacman repository once ([four steps on stillo.org](https://stillo.org/packages.html)), then:
+Add Stillo's signed package repository once ([steps on stillo.org](https://stillo.org/packages.html)), then install the package. On Arch Linux or Manjaro:
 
     sudo pacman -S stillo-terminal
+
+On Ubuntu 24.04, Ubuntu 26.04 or Debian 13 (64-bit PCs):
+
+    sudo apt install stillo-terminal
 
 [Stillo Linux](https://github.com/0xhashit/stillo-linux) comes with it.
 
