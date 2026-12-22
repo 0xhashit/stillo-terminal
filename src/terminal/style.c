@@ -1,10 +1,12 @@
 #include "terminal.h"
+#include "../core/palette.h"
 
 /* Stillo Terminal's own look, on top of the Stillo GTK theme: tabs in the title bar, a quiet status bar of small
  * pills, frosted cards for the palette and overview. Colours are Stillo's (blue accent on neutral grey) and are
  * written out here, so that the terminal looks the same under another GTK theme. */
 
 static const char css[] =
+"@define-color st_on_accent %s;\n"
 "@define-color st_bg %s;\n@define-color st_surface %s;\n@define-color st_view %s;\n@define-color st_ink %s;\n"
 "@define-color st_muted %s;\n@define-color st_accent %s;\n@define-color st_raised %s;\n@define-color st_orange %s;\n"
 "@define-color st_green %s;\n@define-color st_red %s;\n@define-color st_purple %s;\n"
@@ -78,8 +80,8 @@ static const char css[] =
 "window.stillo-terminal .stillo-status-bar button.status-pill.program { background-color: alpha(@st_accent, 0.15); }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.program image { color: @st_accent; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.program.running {\n"
-"  background-color: @st_accent; color: white; box-shadow: 0 1px 2px alpha(black, 0.20); }\n"
-"window.stillo-terminal .stillo-status-bar button.status-pill.program.running image { color: white; }\n"
+"  background-color: @st_accent; color: @st_on_accent; box-shadow: 0 1px 2px alpha(black, 0.20); }\n"
+"window.stillo-terminal .stillo-status-bar button.status-pill.program.running image { color: @st_on_accent; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.folder image { color: @st_accent; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.git { background-color: alpha(@st_green, 0.15); }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.git image { color: @st_green; }\n"
@@ -90,8 +92,8 @@ static const char css[] =
 "window.stillo-terminal .stillo-status-bar button.status-pill.ssh image { color: white; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.host image { color: @st_purple; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.leader {\n"
-"  background-color: @st_accent; color: white; font-weight: 600; }\n"
-"window.stillo-terminal .stillo-status-bar button.status-pill.leader image { color: white; }\n"
+"  background-color: @st_accent; color: @st_on_accent; font-weight: 600; }\n"
+"window.stillo-terminal .stillo-status-bar button.status-pill.leader image { color: @st_on_accent; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.zoomed { background-color: alpha(@st_accent, 0.15); }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.zoomed image { color: @st_accent; }\n"
 "window.stillo-terminal .stillo-status-bar button.status-pill.low { background-color: alpha(@st_red, 0.17); }\n"
@@ -117,8 +119,8 @@ static const char css[] =
 "window.stillo-terminal .stillo-card entry.palette-entry { min-height: 34px; font-size: 1.12em; margin-bottom: 8px; }\n"
 "window.stillo-terminal .stillo-card list, window.stillo-terminal .stillo-card list row { background: none; }\n"
 "window.stillo-terminal .stillo-card list row { border-radius: 8px; padding: 0; }\n"
-"window.stillo-terminal .stillo-card list row:selected { background-color: @st_accent; color: white; }\n"
-"window.stillo-terminal .stillo-card list row:selected .palette-detail { color: alpha(white, 0.8); }\n"
+"window.stillo-terminal .stillo-card list row:selected { background-color: @st_accent; color: @st_on_accent; }\n"
+"window.stillo-terminal .stillo-card list row:selected .palette-detail { color: alpha(@st_on_accent, 0.8); }\n"
 "window.stillo-terminal .stillo-card .palette-row { padding: 0 10px; min-height: 34px; }\n"
 "window.stillo-terminal .stillo-card .layout-row { padding: 8px 10px; }\n"
 "window.stillo-terminal .stillo-card .palette-detail { color: @st_muted; font-size: 0.9em; }\n"
@@ -147,16 +149,17 @@ static const char css[] =
 "  box-shadow: 0 1px 3px alpha(black, 0.3); opacity: 0; }\n"
 "window.stillo-terminal flowboxchild:hover button.overview-close, window.stillo-terminal flowboxchild:selected button.overview-close { opacity: 1; }\n"
 "window.stillo-terminal .layout-diagram { color: @st_ink; }\n"
-"window.stillo-terminal list row:selected .layout-diagram { color: white; }\n";
+"window.stillo-terminal list row:selected .layout-diagram { color: @st_on_accent; }\n";
 
 static GtkCssProvider *provider;
 
 static void load(void) {
     gboolean dark = desktop_is_dark();
-    g_autofree char *text = g_strdup_printf(css,
-        dark ? "#1e1e20" : "#f5f5f7", dark ? "#2c2c2e" : "#ececee", dark ? "#252527" : "#ffffff",
-        dark ? "#f2f2f7" : "#1d1d1f", dark ? "#a1a1a6" : "#6e6e73", dark ? "#0a84ff" : "#007aff",
-        dark ? "#48484b" : "#ffffff", dark ? "#ff9f0a" : "#c96a00", dark ? "#30d158" : "#248a3d",
+    const FgPalette *p = fg_palette_current(interface_prefs);
+    g_autofree char *text = g_strdup_printf(css, fg_palette_color(p, dark, FG_TONE_ON_ACCENT),
+        fg_palette_or(p, dark, FG_TONE_BACKGROUND, dark ? "#1e1e20" : "#f5f5f7"), fg_palette_or(p, dark, FG_TONE_SURFACE, dark ? "#2c2c2e" : "#ececee"), fg_palette_or(p, dark, FG_TONE_VIEW, dark ? "#252527" : "#ffffff"),
+        fg_palette_or(p, dark, FG_TONE_INK, dark ? "#f2f2f7" : "#1d1d1f"), fg_palette_or(p, dark, FG_TONE_MUTED, dark ? "#a1a1a6" : "#6e6e73"), fg_palette_or(p, dark, FG_TONE_ACCENT, dark ? "#0a84ff" : "#007aff"),
+        p != &fg_palettes[0] && dark ? "mix(@st_surface, @st_ink, 0.13)" : dark ? "#48484b" : "#ffffff", dark ? "#ff9f0a" : "#c96a00", dark ? "#30d158" : "#248a3d",
         dark ? "#ff6961" : "#d70015", dark ? "#bf5af2" : "#8944ab");
     g_autoptr(GError) error = NULL;
     if (!gtk_css_provider_load_from_data(provider, text, -1, &error))
@@ -173,7 +176,10 @@ void style_install(void) {
     load();
     gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider),
                                               GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-    if (interface_prefs) g_signal_connect(interface_prefs, "changed::color-scheme", G_CALLBACK(scheme_changed), NULL);
+    if (interface_prefs) {
+        g_signal_connect(interface_prefs, "changed::color-scheme", G_CALLBACK(scheme_changed), NULL);
+        g_signal_connect(interface_prefs, "changed::gtk-theme", G_CALLBACK(scheme_changed), NULL);
+    }
     /* The branch icon of the status bar ships with the terminal. */
     gtk_icon_theme_append_search_path(gtk_icon_theme_get_default(), STILLO_TERMINAL_ICONS);
 }
